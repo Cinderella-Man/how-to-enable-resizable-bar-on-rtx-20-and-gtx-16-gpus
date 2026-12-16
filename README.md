@@ -29,7 +29,8 @@ see only a small slice of it. A window as large as the memory is what these need
   [how-to-enable-p2p-on-nvidia-gpus](https://github.com/Cinderella-Man/how-to-enable-p2p-on-nvidia-gpus) requires a
   window at least as large as the card's memory. With it, my RTX 2060 and GTX 1650 SUPER copied into each other at
   5.5 GB/s both ways at once, against 3.3 through system RAM, and 1.3 TB of test copies arrived without an error.
-- **Memory sharing with [VRAMShare](https://github.com/Cinderella-Man/vramshare)**, for cards CUDA will not pair. A
+- **Memory sharing with [VRAMShare](https://github.com/Cinderella-Man/vramshare)**, wherever CUDA P2P does not work:
+  any two cards on an Intel Core CPU, cards of different generations, or an NVIDIA card beside an AMD card. A
   card shares only what fits its window: up to about 224 MiB at 256 MB, all of it with the large window.
 Not measured: whether games or other programs get faster on Linux with it. I make no claim there.
 
