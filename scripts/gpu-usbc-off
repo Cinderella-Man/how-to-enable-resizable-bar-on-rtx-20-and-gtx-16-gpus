@@ -11,7 +11,7 @@
 # display controller (class 0300 or 0302). The removal is volatile; the functions come back at the next boot (or on a
 # PCI rescan). Side effect: the card's USB-C port does not work.
 #
-# Used as ExecStartPre= of geforce-bar1-resize.service (see docs/turing.md).
+# Used as ExecStartPre= of geforce-bar1-resize.service (see README.md, step 7).
 set -u
 for gpu in /sys/bus/pci/devices/*; do
   [ "$(cat "$gpu/vendor" 2>/dev/null)" = 0x10de ] || continue
