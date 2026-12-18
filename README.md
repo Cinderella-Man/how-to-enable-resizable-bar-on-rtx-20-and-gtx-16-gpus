@@ -96,10 +96,10 @@ sudo apt install -y git
 cd ~
 git clone https://github.com/Cinderella-Man/geforce-bar1-resize.git
 cd geforce-bar1-resize
-git checkout 5033f430c9d0a9728e24386eb310d51e1f1ee8fd
+git checkout 0fe3e4b2a62fde1dcf1e0c32ebdead6db1d43737
 ```
 
-Expected: `HEAD is now at 5033f43`.
+Expected: `HEAD is now at 0fe3e4b`.
 
 ### 4. Ask the tool what it would do (changes nothing)
 
