@@ -1,0 +1,53 @@
+name: check
+
+# This guide's checks, no GPU: scripts/gpu-usbc-off passes bash -n and shellcheck, every link into this repository,
+# VRAMShare and the P2P guide resolves (tools/ci/check-links.py), and the geforce-bar1-resize pin and gpu-usbc-off are
+# the ones VRAMShare and the P2P guide carry (tools/ci/check-versions.py). Daily too, because the other two can change
+# without a commit here.
+
+on:
+  schedule:
+    - cron: '47 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Cinderella-Man/vramshare
+          path: .vramshare
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Cinderella-Man/how-to-enable-p2p-on-nvidia-gpus
+          path: .p2p-guide
+          persist-credentials: false
+      - name: gpu-usbc-off
+        # every severity but SC2015: the script's a && b || c lines mean what they say
+        run: bash -n scripts/gpu-usbc-off && shellcheck -e SC2015 scripts/gpu-usbc-off
+      - name: the checks compile
+        run: python3 -m py_compile tools/ci/*.py
+      - name: links
+        run: >-
+          python3 -I tools/ci/check-links.py . --as Cinderella-Man/how-to-enable-resizable-bar-on-rtx-20-and-gtx-16-gpus
+          --other Cinderella-Man/vramshare=.vramshare --other Cinderella-Man/how-to-enable-p2p-on-nvidia-gpus=.p2p-guide
+      - name: the pin and the script against VRAMShare and the P2P guide
+        env:
+          VRAMSHARE: .vramshare
+          P2P_GUIDE: .p2p-guide
+        run: python3 -I tools/ci/check-versions.py
